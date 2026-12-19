@@ -436,15 +436,42 @@ li {
 
 /* The name sits closer to the photo, with the links centred beneath it */
 .quarto-about-trestles .about-entity h1.title {
-    font-size: 1.85rem;
-    margin-top: 1.25rem;
-    margin-bottom: 0.25rem;
+    font-size: 2.6rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-top: 1.35rem;
+    margin-bottom: 0.3rem;
     text-align: center;
 }
 
+/* The line under the name: quieter than the name, wider than the column
+   allows for a single line, so it is allowed to wrap. */
+.quarto-about-trestles .about-entity .subtitle {
+    font-size: 0.92rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--ink-muted);
+    /* The about-page justify rule is !important and would otherwise
+       stretch this short line across the column. */
+    text-align: center !important;
+    text-justify: auto !important;
+    max-width: 15rem;
+    margin: 0 auto 0.2rem;
+}
+
 .quarto-about-trestles .about-entity h1.title::after {
-    margin-left: auto;
-    margin-right: auto;
+    display: none;
+}
+
+/* Rule moves below the subtitle, so name and affiliation read as a pair */
+.quarto-about-trestles .about-entity .subtitle::after {
+    content: "";
+    display: block;
+    width: 4.5rem;
+    height: 4px;
+    margin: 1rem auto 0;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 55%, transparent 100%);
+    border-radius: 999px;
 }
 
 .quarto-about-trestles .about-links {
