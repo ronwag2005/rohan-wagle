@@ -44,13 +44,13 @@ html[data-theme="dark"] {
     --ink: #e6e4e0;
     --ink-muted: #9ba0a8;
     --heading: #f2f0ec;
-    --accent: #4fe3d0;            /* bright aqua: 11.3:1 on --surface */
-    --accent-dark: #7af0e1;
-    --on-accent: #06211d;         /* deep ink reads on aqua; white would not */
+    --accent: #e0b354;            /* gold: 9.4:1 on --surface */
+    --accent-dark: #f0c877;
+    --on-accent: #121417;         /* ink reads on gold; white would not */
     --navbar-bg: #0e1013;
-    --navbar-accent: #4fe3d0;
+    --navbar-accent: #e0b354;
     --on-ink: #f4f2ee;            /* nav type, on the navbar fill */
-    --accent-wash: rgba(79, 227, 208, 0.07);
+    --accent-wash: rgba(224, 179, 84, 0.07);
     --shadow-soft: rgba(0, 0, 0, 0.3);
     --shadow-lift: rgba(0, 0, 0, 0.5);
 }
