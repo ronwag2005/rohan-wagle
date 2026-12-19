@@ -5,30 +5,58 @@
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap');
 
 /* --- Palette -----------------------------------------------------------
-   Warm buttercream paper against the existing Prussian Blue. Cream and navy
-   sit opposite each other on the warm/cool axis, so the accent reads richer
-   here than it did on flat white. Neutrals are warm-shifted to match; a cool
-   grey border on cream reads as dirty rather than quiet. */
+   One ink-and-gold system in two modes. Light is ink on near-white; dark
+   inverts it to near-white on ink. The accent flips lightness with the mode
+   (bronze on light, gold on dark) so it keeps contrast against its own
+   surface, which is why --on-accent must flip the other way. */
 :root {
-    --paper: #faf6ec;             /* page background: buttercream fog */
-    --surface: #fffdf7;           /* raised cards, buttons */
-    --surface-sunken: #f2ebdc;    /* abstract panels, banners, hovers */
-    --surface-sunken-hover: #ebe3d1;
-    --border: #e6ddc8;            /* warm hairline */
-    --border-strong: #d7ccb2;
-    --ink: #212529;               /* body copy */
-    --ink-muted: #6b6354;         /* warm muted grey, metadata only */
-    --accent: #1d3557;            /* Prussian Blue, unchanged */
-    --accent-dark: #112233;
-    --shadow-soft: rgba(90, 76, 48, 0.07);
-    --shadow-lift: rgba(29, 53, 87, 0.12);
+    /* Light mode: ink on near-white */
+    --paper: #faf9f7;             /* page background */
+    --surface: #ffffff;           /* raised cards, buttons */
+    --surface-sunken: #f1f0ec;    /* abstract panels, banners, hovers */
+    --surface-sunken-hover: #e8e6e0;
+    --border: #e3e1db;            /* hairline */
+    --border-strong: #cfccc4;
+    --ink: #1a1c1f;               /* body copy */
+    --ink-muted: #5f646b;         /* metadata only */
+    --heading: #121417;           /* headings sit in ink, not accent */
+    --accent: #8a6514;            /* bronze: 6.2:1 on --surface */
+    --accent-dark: #6b4d0d;
+    --on-ink: #f4f2ee;            /* text on the ink navbar */
+    --navbar-bg: #121417;         /* ink bar in both modes */
+    --navbar-accent: #e0b354;     /* gold, only ever on ink */
+    --on-accent: #faf9f7;         /* near-white reads on bronze */
+    --shadow-soft: rgba(18, 20, 23, 0.06);
+    --shadow-lift: rgba(18, 20, 23, 0.14);
+}
+
+/* Dark mode: the signature. Near-black ink surfaces, warm off-white type,
+   gold accent. Quarto puts .quarto-dark on <body> when the toggle is set. */
+body.quarto-dark {
+    --paper: #121417;
+    --surface: #1b1e22;
+    --surface-sunken: #0e1013;
+    --surface-sunken-hover: #23272c;
+    --border: #2b2f35;
+    --border-strong: #3c424a;
+    --ink: #e6e4e0;
+    --ink-muted: #9ba0a8;
+    --heading: #f2f0ec;
+    --accent: #e0b354;            /* gold: 9.4:1 on --surface */
+    --accent-dark: #f0c877;
+    --on-ink: #f4f2ee;
+    --navbar-bg: #0e1013;
+    --navbar-accent: #e0b354;
+    --on-accent: #121417;         /* ink reads on gold; white would not */
+    --shadow-soft: rgba(0, 0, 0, 0.3);
+    --shadow-lift: rgba(0, 0, 0, 0.45);
 }
 
 /* 1. Global Styles & Original System Sans-Serif Body */
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 1.05rem;
-    line-height: 1.6;
+    line-height: 1.65;
     color: var(--ink);
     background-color: var(--paper);
 }
@@ -47,15 +75,18 @@ main.content,
 h1, h2, h3, h4 {
     font-family: 'Lora', Georgia, "Times New Roman", serif;
     font-weight: 600;
-    color: #1d3557; /* Updated to Prussian Blue */
+    color: var(--heading);
+    letter-spacing: -0.015em;
     margin-top: 1.5rem;
 }
 
 /* Page titles and the homepage name sit on the blue heading scale */
 h1.title, .about-entity h1 {
-    color: var(--accent) !important;
+    color: var(--heading) !important;
     font-weight: 600 !important;
-    font-size: 2.25rem;
+    font-size: 2.5rem;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
     margin-bottom: 0.5rem;
     border-bottom: none;
 }
@@ -68,12 +99,12 @@ h1.title::after {
     height: 3px;
     margin-top: 0.9rem;
     margin-bottom: 1rem;
-    background-color: #1d3557;
+    background-color: var(--accent);
     border-radius: 2px;
 }
 
 h2 {
-    font-size: 1.4rem;
+    font-size: 1.45rem;
     margin-top: 2rem;
     margin-bottom: 1rem;
     border-bottom: 1px solid var(--border);
@@ -83,12 +114,12 @@ h2 {
 h3 {
     font-size: 1.15rem;
     margin-top: 1.5rem;
-    color: #1d3557; /* Subtitles inside tabs inherit Prussian Blue */
+    color: var(--heading);
 }
 
 /* 3. Navigation Bar Customization (Top Header turned Prussian Blue) */
 .navbar {
-    background-color: #1d3557 !important; /* Rich Dark Indigo/Prussian Blue Top Bar */
+    background-color: var(--navbar-bg) !important;
     border-bottom: none !important;
     padding-top: 0.8rem !important;
     padding-bottom: 0.8rem !important;
@@ -101,7 +132,7 @@ h3 {
     font-weight: 600 !important;
     font-size: 1.25rem !important;
     letter-spacing: 0.01em;
-    color: #ffffff !important;
+    color: var(--on-ink) !important;
 }
 
 /* Navigation link items turn white instead of blending into the gray.
@@ -116,7 +147,7 @@ h3 {
 
 /* Active or hovered links pop in solid, clear white */
 .navbar .nav-link:hover, .navbar .nav-link.active {
-    color: #ffffff !important;
+    color: var(--on-ink) !important;
     font-weight: 400 !important;
     border-bottom: none !important;
 }
@@ -133,7 +164,7 @@ h3 {
     bottom: 0.1rem;
     width: 0;
     height: 1.5px;
-    background-color: #ffffff;
+    background-color: var(--navbar-accent);
     transition: width 0.2s ease;
 }
 
@@ -146,7 +177,7 @@ h3 {
 .navbar .nav-link .bi,
 .navbar-search-toggle .bi,
 .quarto-navigation-tool .bi {
-    color: #ffffff !important;
+    color: var(--on-ink) !important;
 }
 
 /* 3b. Page Footer */
@@ -164,7 +195,7 @@ h3 {
 }
 
 .nav-footer a:hover {
-    color: #1d3557;
+    color: var(--accent);
 }
 
 .nav-footer .bi {
@@ -174,22 +205,22 @@ h3 {
 /* Reverts the area around your photo to standard clean background styles */
 .quarto-about-trestles .about-entity {
     background-color: transparent !important;
-    color: #212529 !important;
+    color: var(--heading) !important;
     padding: 0 !important;
     border-radius: 0;
 }
 
 /* 4. Link & Anchor Styling (General Site Context) */
 a {
-    color: #1d3557; /* Updated to Prussian Blue */
+    color: var(--accent); /* Updated to Prussian Blue */
     text-decoration: none;
     border-bottom: 1px solid transparent;
     transition: all 0.2s ease;
 }
 
 a:hover {
-    color: #112233;
-    border-bottom: 1px solid #112233;
+    color: var(--accent-dark);
+    border-bottom: 1px solid var(--accent-dark);
 }
 
 /* 5. Original About Template Image Tweaks */
@@ -216,7 +247,7 @@ a:hover {
     font-weight: 500 !important;
     border: 1px solid var(--border) !important;
     border-radius: 4px !important;
-    padding: 0.4rem 0.55rem !important;
+    padding: 0.4rem 0.45rem !important;
     margin: 0 !important;
     white-space: nowrap;
     background-color: var(--surface) !important;
@@ -227,15 +258,15 @@ a:hover {
 }
 
 .about-links a .bi {
-    font-size: 1.1rem;
-    margin-right: 0.25rem;
+    font-size: 1rem;
+    margin-right: 0.2rem;
 }
 
 .about-links a:hover {
     background-color: var(--surface-sunken) !important;
-    color: #1d3557 !important;
-    border-color: #1d3557 !important;
-    border-bottom: 1px solid #1d3557;
+    color: var(--accent) !important;
+    border-color: var(--accent) !important;
+    border-bottom: 1px solid var(--accent);
 }
 
 /* 7. List and Paragraph Spacing */
@@ -258,7 +289,7 @@ li {
     font-family: 'Lora', Georgia, "Times New Roman", serif;
     font-size: 1.5rem;
     font-weight: 700;
-    color: #1d3557; /* Updated to Prussian Blue */
+    color: var(--accent); /* Updated to Prussian Blue */
     margin-bottom: 1rem;
     letter-spacing: -0.02em;
 }
@@ -300,10 +331,11 @@ li {
 
 .project-title {
     font-family: 'Lora', Georgia, serif;
-    font-size: 1.2rem;
-    font-weight: 700 !important;
-    line-height: 1.35;
-    color: #1d3557 !important; /* Paper titles match Prussian Blue */
+    font-size: 1.22rem;
+    font-weight: 600 !important;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--heading) !important;
     margin-bottom: 0.35rem;
 }
 
@@ -318,7 +350,7 @@ li {
     display: block;
     font-size: 0.95rem;
     font-weight: 600;
-    color: #1d3557;
+    color: var(--accent);
     font-variant-numeric: tabular-nums;
 }
 
@@ -462,6 +494,11 @@ li {
 
 /* Section titles ("Working Papers", "Other Projects") */
 .research-section-title h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: var(--ink-muted);
     border-bottom: none;
     margin-top: 2.5rem;
     margin-bottom: 0.5rem;
@@ -475,7 +512,7 @@ li {
 /* Thin rule under each section title */
 hr.section-divider {
     border: none;
-    border-top: 1px solid #1d3557;
+    border-top: 1px solid var(--accent);
     opacity: 0.25;
     margin: 0 0 1.75rem 0;
 }
@@ -527,8 +564,8 @@ hr.entry-divider {
 
 .btn-research:hover {
     background-color: var(--surface-sunken);
-    color: #1d3557;
-    border-color: #1d3557;
+    color: var(--accent);
+    border-color: var(--accent);
     text-decoration: none;
 }
 
@@ -537,7 +574,7 @@ hr.entry-divider {
     margin-top: 0.75rem;
     padding: 0.9rem 1.1rem;
     background-color: var(--surface-sunken);
-    border-left: 3px solid #1d3557;
+    border-left: 3px solid var(--accent);
     border-radius: 0 4px 4px 0;
 }
 
@@ -622,7 +659,7 @@ hr.entry-divider {
 }
 
 .writing-card:hover .writing-title a {
-    color: #112233;
+    color: var(--accent-dark);
 }
 
 .writing-card:hover {
@@ -643,7 +680,7 @@ hr.entry-divider {
     font-family: 'Lora', Georgia, serif;
     font-size: 1.1rem;
     font-weight: 700;
-    color: #1d3557;
+    color: var(--accent);
     line-height: 1.35;
     margin-bottom: 0.6rem;
 }
@@ -665,12 +702,12 @@ hr.entry-divider {
 .writing-link {
     font-size: 0.85rem;
     font-weight: 600;
-    color: #1d3557;
+    color: var(--accent);
     margin-top: auto;
 }
 
 .writing-card:hover .writing-link {
-    color: #112233;
+    color: var(--accent-dark);
 }
 
 /* Blog banner */
@@ -681,7 +718,7 @@ hr.entry-divider {
     gap: 1.25rem;
     background-color: var(--surface-sunken);
     border: 1px solid var(--border);
-    border-left: 3px solid #1d3557;
+    border-left: 3px solid var(--accent);
     border-radius: 0 8px 8px 0;
     padding: 1.4rem 1.6rem;
     color: inherit;
@@ -700,7 +737,7 @@ hr.entry-divider {
 
 .blog-banner-icon {
     font-size: 1.8rem;
-    color: #1d3557;
+    color: var(--accent);
     line-height: 1;
 }
 
@@ -712,7 +749,7 @@ hr.entry-divider {
     font-family: 'Lora', Georgia, serif;
     font-size: 1.1rem;
     font-weight: 700;
-    color: #1d3557;
+    color: var(--accent);
     margin-bottom: 0.3rem;
 }
 
@@ -724,7 +761,7 @@ hr.entry-divider {
 
 .blog-banner-arrow {
     font-size: 1.3rem;
-    color: #1d3557;
+    color: var(--accent);
     transition: transform 0.18s ease;
 }
 
@@ -746,17 +783,17 @@ hr.entry-divider {
     gap: 0.45rem;
     font-size: 0.9rem;
     font-weight: 500;
-    color: #ffffff;
-    background-color: #1d3557;
-    border: 1px solid #1d3557;
+    color: var(--on-accent);
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
     border-radius: 4px;
     padding: 0.5rem 1rem;
 }
 
 .cv-actions a:hover {
-    background-color: #112233;
-    border-color: #112233;
-    color: #ffffff;
+    background-color: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: var(--on-accent);
 }
 
 .cv-actions a.cv-secondary {
@@ -766,7 +803,7 @@ hr.entry-divider {
 
 .cv-actions a.cv-secondary:hover {
     background-color: var(--surface-sunken);
-    color: #112233;
+    color: var(--accent-dark);
 }
 
 .cv-embed {
