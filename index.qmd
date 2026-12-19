@@ -14,7 +14,7 @@ about:
       href: https://github.com/ronwag2005
     - icon: linkedin
       text: LinkedIn
-      href: www.linkedin.com/in/rohan-wagle-6a9328228
+      href: https://www.linkedin.com/in/rohan-wagle-6a9328228
     - icon: envelope
       text: Email
       href: mailto:rohan.wagle_ug2023@ashoka.edu.in
