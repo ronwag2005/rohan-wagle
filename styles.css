@@ -10,18 +10,20 @@
    (bronze on light, gold on dark) so it keeps contrast against its own
    surface, which is why --on-accent must flip the other way. */
 :root {
-    /* Light mode: ink on near-white */
-    --paper: #faf9f7;             /* page background */
-    --surface: #ffffff;           /* raised cards, buttons */
-    --surface-sunken: #f1f0ec;    /* abstract panels, banners, hovers */
-    --surface-sunken-hover: #e8e6e0;
-    --border: #e3e1db;            /* hairline */
-    --border-strong: #cfccc4;
-    --ink: #1a1c1f;               /* body copy */
-    --ink-muted: #5f646b;         /* metadata only */
+    /* Light mode: ink on cool paper grey. Deliberately cool so it reads as
+       a different ground from the old warm cream, and so white cards lift
+       off the page instead of blending into it. */
+    --paper: #eceef1;             /* page background */
+    --surface: #ffffff;           /* raised cards, buttons: now they pop */
+    --surface-sunken: #e0e3e9;    /* abstract panels, banners, hovers */
+    --surface-sunken-hover: #d6dae2;
+    --border: #d5d9e0;            /* hairline */
+    --border-strong: #b9bfc9;
+    --ink: #15171a;               /* body copy */
+    --ink-muted: #585e67;         /* metadata only */
     --heading: #121417;           /* headings sit in ink, not accent */
-    --accent: #8a6514;            /* bronze: 6.2:1 on --surface */
-    --accent-dark: #6b4d0d;
+    --accent: #7a5a12;            /* bronze: warm accent on a cool ground */
+    --accent-dark: #5e4409;
     --on-ink: #f4f2ee;            /* text on the ink navbar */
     --navbar-bg: #121417;         /* ink bar in both modes */
     --navbar-accent: #e0b354;     /* gold, only ever on ink */
