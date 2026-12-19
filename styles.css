@@ -31,9 +31,10 @@
     --shadow-lift: rgba(29, 53, 87, 0.12);
 }
 
-/* Dark mode: ink surfaces with a bright aqua accent. Quarto puts
-   .quarto-dark on <body> when the toggle is set. */
-body.quarto-dark {
+/* Dark mode: ink surfaces with a bright aqua accent. Driven by a
+   data-theme attribute on <html>, set before first paint, so switching
+   never swaps stylesheets and the page can never render unstyled. */
+html[data-theme="dark"] {
     --paper: #121417;
     --surface: #1b1e22;
     --surface-sunken: #0e1013;
@@ -922,4 +923,90 @@ hr.entry-divider {
     background-color: transparent;
     color: var(--ink-muted);
     border-color: var(--border);
+}
+
+
+/* --- Theme toggle (replaces Quarto's stylesheet-swapping one) --- */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    margin-left: 0.35rem;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--on-ink);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: var(--on-ink);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--navbar-accent);
+    outline-offset: 2px;
+}
+
+/* Bootstrap only ships its light build now, so dark mode has to dress
+   the search widget itself. */
+html[data-theme="dark"] .aa-Form,
+html[data-theme="dark"] .aa-InputWrapper input,
+html[data-theme="dark"] .aa-Panel,
+html[data-theme="dark"] .aa-Panel .aa-Source,
+html[data-theme="dark"] .aa-Item {
+    background-color: var(--surface) !important;
+    color: var(--ink) !important;
+    border-color: var(--border) !important;
+}
+
+html[data-theme="dark"] .aa-Item[aria-selected="true"],
+html[data-theme="dark"] .aa-Item:hover {
+    background-color: var(--surface-sunken-hover) !important;
+}
+
+html[data-theme="dark"] .aa-DetachedOverlay,
+html[data-theme="dark"] .aa-DetachedContainer {
+    background-color: var(--paper) !important;
+    color: var(--ink) !important;
+}
+
+html[data-theme="dark"] .aa-ClearButton,
+html[data-theme="dark"] .aa-SubmitButton,
+html[data-theme="dark"] .aa-DetachedCancelButton {
+    color: var(--ink-muted) !important;
+}
+
+/* Quarto paints the search results with its own classes, which the
+   Algolia .aa-* selectors above do not reach. */
+html[data-theme="dark"] .aa-DetachedFormContainer,
+html[data-theme="dark"] .search-result-doc,
+html[data-theme="dark"] .search-result-text,
+html[data-theme="dark"] .search-result-doc.document-selectable {
+    background-color: var(--surface) !important;
+    color: var(--ink) !important;
+}
+
+html[data-theme="dark"] .search-result-header,
+html[data-theme="dark"] .search-result-header-no-results {
+    background-color: var(--surface-sunken) !important;
+    color: var(--ink-muted) !important;
+}
+
+html[data-theme="dark"] .search-result-doc.document-selectable:hover,
+html[data-theme="dark"] .aa-Item[aria-selected="true"] .search-result-doc {
+    background-color: var(--surface-sunken-hover) !important;
+}
+
+html[data-theme="dark"] .search-result-title,
+html[data-theme="dark"] .search-result-doc a {
+    color: var(--accent) !important;
 }

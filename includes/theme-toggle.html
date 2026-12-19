@@ -1,0 +1,58 @@
+<script>
+// Mounts the light/dark control in the navbar. Toggling only flips an
+// attribute on <html>, so Bootstrap is never disabled and the page
+// cannot render unstyled the way the stylesheet swap did.
+(function () {
+  var SUN = '<i class="bi bi-sun"></i>';
+  var MOON = '<i class="bi bi-moon-stars"></i>';
+
+  function current() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function paint(btn) {
+    var dark = current() === "dark";
+    btn.innerHTML = dark ? SUN : MOON;
+    btn.setAttribute("aria-pressed", String(dark));
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    btn.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+
+  function mount() {
+    var navbar = document.querySelector(".navbar .navbar-container") || document.querySelector(".navbar");
+    if (!navbar || document.querySelector(".theme-toggle")) return;
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "theme-toggle";
+    paint(btn);
+
+    btn.addEventListener("click", function () {
+      var next = current() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("site-theme", next); } catch (e) {}
+      paint(btn);
+    });
+
+    // .quarto-navbar-tools is the right-hand cluster. The brand carries
+    // mx-auto, so anything placed before it lands on the far left.
+    var tools = navbar.querySelector(".quarto-navbar-tools");
+    if (tools) {
+      tools.insertBefore(btn, tools.firstChild);
+    } else {
+      var search = navbar.querySelector("#quarto-search");
+      if (search) {
+        search.parentNode.insertBefore(btn, search);
+      } else {
+        navbar.appendChild(btn);
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mount);
+  } else {
+    mount();
+  }
+})();
+</script>

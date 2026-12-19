@@ -1,0 +1,12 @@
+<script>
+// Runs before first paint so the saved theme is already on <html>:
+// no flash, and no stylesheet is ever swapped.
+(function () {
+  try {
+    var t = localStorage.getItem("site-theme");
+    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "light");
+  }
+})();
+</script>
