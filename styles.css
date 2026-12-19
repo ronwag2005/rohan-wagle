@@ -823,3 +823,17 @@ hr.entry-divider {
     padding: 0.1rem 0.3rem;
     border-radius: 3px;
 }
+
+/* A research-row label that states availability rather than linking */
+.btn-static {
+    cursor: default;
+    color: var(--ink-muted);
+    background-color: transparent;
+    border-style: dashed;
+}
+
+.btn-static:hover {
+    background-color: transparent;
+    color: var(--ink-muted);
+    border-color: var(--border);
+}
