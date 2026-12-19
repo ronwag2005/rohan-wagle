@@ -459,24 +459,12 @@ li {
     max-width: 15rem;
     /* Quarto's title block zeroes the h1's bottom margin, so the gap has
        to be opened from the subtitle side. */
-    margin: 1.15rem auto 0.6rem !important;
+    margin: 1.15rem auto 1rem !important;
 }
 
 .quarto-about-trestles .about-entity h1.title::after {
     display: none;
 }
-
-/* Rule moves below the subtitle, so name and affiliation read as a pair */
-.quarto-about-trestles .about-entity .subtitle::after {
-    content: "";
-    display: block;
-    width: 4.5rem;
-    height: 4px;
-    margin: 0.9rem auto 0;
-    background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 55%, transparent 100%);
-    border-radius: 999px;
-}
-
 .quarto-about-trestles .about-links {
     justify-content: center !important;
     flex-wrap: wrap !important;
