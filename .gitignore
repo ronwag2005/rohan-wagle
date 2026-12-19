@@ -17,3 +17,6 @@ cv/*.synctex.gz
 
 # Local tooling config
 .claude/
+
+# Stray R graphics device output
+Rplots.pdf
