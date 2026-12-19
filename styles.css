@@ -10,30 +10,29 @@
    (bronze on light, gold on dark) so it keeps contrast against its own
    surface, which is why --on-accent must flip the other way. */
 :root {
-    /* Light mode: ink on cool paper grey. Deliberately cool so it reads as
-       a different ground from the old warm cream, and so white cards lift
-       off the page instead of blending into it. */
-    --paper: #eceef1;             /* page background */
-    --surface: #ffffff;           /* raised cards, buttons: now they pop */
-    --surface-sunken: #e0e3e9;    /* abstract panels, banners, hovers */
-    --surface-sunken-hover: #d6dae2;
-    --border: #d5d9e0;            /* hairline */
-    --border-strong: #b9bfc9;
-    --ink: #15171a;               /* body copy */
-    --ink-muted: #585e67;         /* metadata only */
-    --heading: #121417;           /* headings sit in ink, not accent */
-    --accent: #7a5a12;            /* bronze: warm accent on a cool ground */
-    --accent-dark: #5e4409;
-    --on-ink: #f4f2ee;            /* text on the ink navbar */
-    --navbar-bg: #121417;         /* ink bar in both modes */
-    --navbar-accent: #e0b354;     /* gold, only ever on ink */
-    --on-accent: #faf9f7;         /* near-white reads on bronze */
-    --shadow-soft: rgba(18, 20, 23, 0.06);
-    --shadow-lift: rgba(18, 20, 23, 0.14);
+    /* Light mode: the original buttercream + Prussian Blue, unchanged. */
+    --paper: #faf6ec;             /* page background: buttercream fog */
+    --surface: #fffdf7;           /* raised cards, buttons */
+    --surface-sunken: #f2ebdc;    /* abstract panels, banners, hovers */
+    --surface-sunken-hover: #ebe3d1;
+    --border: #e6ddc8;            /* warm hairline */
+    --border-strong: #d7ccb2;
+    --ink: #212529;               /* body copy */
+    --ink-muted: #6b6354;         /* warm muted grey, metadata only */
+    --heading: #1d3557;           /* headings sit in the accent, as before */
+    --accent: #1d3557;            /* Prussian Blue */
+    --accent-dark: #112233;
+    --on-accent: #fffdf7;         /* type on a Prussian Blue fill */
+    --navbar-bg: #1d3557;
+    --navbar-accent: #ffffff;     /* the hover sweep, on a blue bar */
+    --on-ink: #ffffff;            /* nav type, on the navbar fill */
+    --accent-wash: rgba(29, 53, 87, 0.05);
+    --shadow-soft: rgba(90, 76, 48, 0.07);
+    --shadow-lift: rgba(29, 53, 87, 0.12);
 }
 
-/* Dark mode: the signature. Near-black ink surfaces, warm off-white type,
-   gold accent. Quarto puts .quarto-dark on <body> when the toggle is set. */
+/* Dark mode: ink surfaces with a bright aqua accent. Quarto puts
+   .quarto-dark on <body> when the toggle is set. */
 body.quarto-dark {
     --paper: #121417;
     --surface: #1b1e22;
@@ -44,14 +43,15 @@ body.quarto-dark {
     --ink: #e6e4e0;
     --ink-muted: #9ba0a8;
     --heading: #f2f0ec;
-    --accent: #e0b354;            /* gold: 9.4:1 on --surface */
-    --accent-dark: #f0c877;
-    --on-ink: #f4f2ee;
+    --accent: #4fe3d0;            /* bright aqua: 11.3:1 on --surface */
+    --accent-dark: #7af0e1;
+    --on-accent: #06211d;         /* deep ink reads on aqua; white would not */
     --navbar-bg: #0e1013;
-    --navbar-accent: #e0b354;
-    --on-accent: #121417;         /* ink reads on gold; white would not */
+    --navbar-accent: #4fe3d0;
+    --on-ink: #f4f2ee;            /* nav type, on the navbar fill */
+    --accent-wash: rgba(79, 227, 208, 0.07);
     --shadow-soft: rgba(0, 0, 0, 0.3);
-    --shadow-lift: rgba(0, 0, 0, 0.45);
+    --shadow-lift: rgba(0, 0, 0, 0.5);
 }
 
 /* 1. Global Styles & Original System Sans-Serif Body */
@@ -86,9 +86,9 @@ h1, h2, h3, h4 {
 h1.title, .about-entity h1 {
     color: var(--heading) !important;
     font-weight: 600 !important;
-    font-size: 2.5rem;
-    line-height: 1.12;
-    letter-spacing: -0.025em;
+    font-size: 3.1rem;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
     margin-bottom: 0.5rem;
     border-bottom: none;
 }
@@ -97,12 +97,12 @@ h1.title, .about-entity h1 {
 h1.title::after {
     content: "";
     display: block;
-    width: 3rem;
-    height: 3px;
-    margin-top: 0.9rem;
-    margin-bottom: 1rem;
-    background-color: var(--accent);
-    border-radius: 2px;
+    width: 4.5rem;
+    height: 4px;
+    margin-top: 1.1rem;
+    margin-bottom: 1.25rem;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 55%, transparent 100%);
+    border-radius: 999px;
 }
 
 h2 {
@@ -230,8 +230,8 @@ a:hover {
     border: 1px solid var(--border);
     padding: 4px;
     background-color: var(--surface);
-    border-radius: 4px !important;
-    box-shadow: 0 4px 12px var(--shadow-soft);
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px var(--shadow-soft);
 }
 
 /* 6. Forces GitHub, LinkedIn, and Email Links onto the Same Line closely under Name */
@@ -248,7 +248,7 @@ a:hover {
     font-size: 0.82rem !important;
     font-weight: 500 !important;
     border: 1px solid var(--border) !important;
-    border-radius: 4px !important;
+    border-radius: 999px !important;
     padding: 0.4rem 0.45rem !important;
     margin: 0 !important;
     white-space: nowrap;
@@ -303,18 +303,44 @@ li {
     display: grid;
     grid-template-columns: 4.5rem 1fr;
     gap: 1.75rem;
-    margin-bottom: 2.75rem;
+    margin-bottom: 3.25rem;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .project-meta {
+    position: relative;
     padding-top: 0.2rem;
     text-align: right;
+}
+
+/* A marker pinned to the rail, so entries read as points on a spine */
+.project-meta::after {
+    content: "";
+    position: absolute;
+    top: 0.65rem;
+    right: -1.75rem;
+    width: 7px;
+    height: 7px;
+    margin-right: -3.5px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    opacity: 0.55;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.project-item:hover .project-meta::after {
+    opacity: 1;
+    transform: scale(1.35);
 }
 
 .project-body {
     border-left: 1px solid var(--border);
     padding-left: 1.75rem;
+    transition: border-color 0.18s ease;
+}
+
+.project-item:hover .project-body {
+    border-left-color: var(--accent);
 }
 
 @media (max-width: 620px) {
@@ -328,6 +354,9 @@ li {
     .project-body {
         border-left: none;
         padding-left: 0;
+    }
+    .project-meta::after {
+        display: none;
     }
 }
 
@@ -372,13 +401,29 @@ li {
 
 /* --- Homepage Layout: balance the photo column against the bio --- */
 .quarto-about-trestles {
-    gap: 3rem;
+    position: relative;
+    gap: 3.5rem;
     align-items: flex-start !important;
     margin-top: 1rem;
 }
 
 .quarto-about-trestles .about-entity {
     flex: 0 0 32% !important;
+}
+
+/* A soft accent wash bleeding off the top of the hero */
+.quarto-about-trestles::before {
+    content: "";
+    position: absolute;
+    top: -5rem;
+    left: 0;
+    right: 0;
+    height: 26rem;
+    /* Stays inside the viewport: a 150vw box with a negative margin
+       overflowed horizontally on narrow screens. */
+    background: radial-gradient(ellipse 120% 100% at 50% 0%, var(--accent-wash) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
 }
 
 .quarto-about-trestles .about-image {
@@ -523,7 +568,7 @@ hr.section-divider {
 hr.entry-divider {
     border: none;
     border-top: 1px solid var(--border);
-    margin: 2rem 0;
+    margin: 2.75rem 0;
 }
 
 /* Row of action buttons under each project entry */
@@ -557,8 +602,8 @@ hr.entry-divider {
     color: var(--ink);
     background-color: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    padding: 0.42rem 1rem;
     cursor: pointer;
     white-space: nowrap;
     transition: all 0.15s ease;
@@ -568,6 +613,7 @@ hr.entry-divider {
     background-color: var(--surface-sunken);
     color: var(--accent);
     border-color: var(--accent);
+    transform: translateY(-1px);
     text-decoration: none;
 }
 
@@ -577,7 +623,7 @@ hr.entry-divider {
     padding: 0.9rem 1.1rem;
     background-color: var(--surface-sunken);
     border-left: 3px solid var(--accent);
-    border-radius: 0 4px 4px 0;
+    border-radius: 0 12px 12px 0;
 }
 
 .abstract-content p {
@@ -637,8 +683,8 @@ hr.entry-divider {
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-top: 3px solid var(--accent);
-    border-radius: 8px;
-    padding: 1.5rem;
+    border-radius: 14px;
+    padding: 1.75rem;
     box-shadow: 0 1px 3px var(--shadow-soft);
     transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
@@ -665,8 +711,9 @@ hr.entry-divider {
 }
 
 .writing-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px var(--shadow-lift);
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 16px 34px var(--shadow-lift);
 }
 
 .writing-date {
@@ -721,7 +768,7 @@ hr.entry-divider {
     background-color: var(--surface-sunken);
     border: 1px solid var(--border);
     border-left: 3px solid var(--accent);
-    border-radius: 0 8px 8px 0;
+    border-radius: 0 14px 14px 0;
     padding: 1.4rem 1.6rem;
     color: inherit;
     transition: background-color 0.18s ease, box-shadow 0.18s ease;
@@ -788,8 +835,8 @@ hr.entry-divider {
     color: var(--on-accent);
     background-color: var(--accent);
     border: 1px solid var(--accent);
-    border-radius: 4px;
-    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    padding: 0.55rem 1.2rem;
 }
 
 .cv-actions a:hover {
@@ -812,7 +859,7 @@ hr.entry-divider {
     width: 100%;
     height: 900px;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 14px;
     box-shadow: 0 2px 10px var(--shadow-soft);
 }
 

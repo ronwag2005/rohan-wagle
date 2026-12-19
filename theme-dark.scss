@@ -1,10 +1,10 @@
 /*-- scss:defaults --*/
-// Bootstrap-level dark values, kept in step with the --paper / --ink
-// tokens in styles.css so the base theme and the custom layer agree.
-$body-bg:        #121417 !default;
-$body-color:     #e6e4e0 !default;
-$link-color:     #e0b354 !default;
-$link-hover-color: #f0c877 !default;
-$border-color:   #2b2f35 !default;
-$input-bg:       #1b1e22 !default;
-$card-bg:        #1b1e22 !default;
+// Bootstrap-level dark values, kept in step with the dark tokens in
+// styles.css so the base theme and the custom layer agree.
+$body-bg:          #121417 !default;
+$body-color:       #e6e4e0 !default;
+$link-color:       #4fe3d0 !default;
+$link-hover-color: #7af0e1 !default;
+$border-color:     #2b2f35 !default;
+$input-bg:         #1b1e22 !default;
+$card-bg:          #1b1e22 !default;
